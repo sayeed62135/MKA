@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MKA SPF Hatchery — Bangladesh's Premier Shrimp Hatchery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════
+   DESIGN TOKENS — LIGHT (default)
+════════════════════════════════════════ */
+:root {
+  --bg:        #f4f1eb;
+  --bg2:       #edeae2;
+  --bg3:       #e5e1d8;
+  --surface:   #ffffff;
+  --on-surface:#fafaf8;
+  --ink:       #0d1a26;
+  --ink2:      #2b3d50;
+  --ink3:      #5c7080;
+  --rule:      rgba(13,26,38,.1);
+  --teal:      #0a6b63;
+  --teal-lt:   #0d9488;
+  --teal-dim:  rgba(10,107,99,.08);
+  --gold:      #a07828;
+  --gold-lt:   #c49a38;
+  --gold-dim:  rgba(160,120,40,.1);
+  --white:     #ffffff;
+  --hero-fg:   #f4f1eb;
+
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+  --ease:      cubic-bezier(.25,.46,.45,.94);
+  --spring:    cubic-bezier(.34,1.56,.64,1);
+
+  --nav-h: 72px;
+  --section-py: clamp(80px,11vw,140px);
+  --section-px: clamp(20px,6vw,96px);
+}
+
+/* ── DARK OVERRIDE ── */
+[data-theme="dark"] {
+  --bg:        #080f18;
+  --bg2:       #0c1620;
+  --bg3:       #111d2a;
+  --surface:   #0f1c28;
+  --on-surface:#142030;
+  --ink:       #e8e2d6;
+  --ink2:      #a8baca;
+  --ink3:      #637080;
+  --rule:      rgba(232,226,214,.08);
+  --teal:      #0d9488;
+  --teal-lt:   #14b8aa;
+  --teal-dim:  rgba(13,148,136,.1);
+  --gold:      #c49a38;
+  --gold-lt:   #deb84a;
+  --gold-dim:  rgba(196,154,56,.1);
+  --hero-fg:   #e8e2d6;
+}
+
+/* ════════════════════════════════════════
+   RESET
+════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: var(--f-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background .5s var(--ease), color .5s var(--ease);
+}
+img { display:block; max-width:100%; }
+a { color:inherit; text-decoration:none; }
+button { font-family:var(--f-body); cursor:pointer; }
+
+/* ════════════════════════════════════════
+   GRAIN OVERLAY (premium texture)
+════════════════════════════════════════ */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:1000; pointer-events:none;
+  opacity:.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition: opacity .85s var(--ease), transform .85s var(--ease);
+}
+.reveal.in { opacity:1; transform:none; }
+.d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s} .d4{transition-delay:.32s}
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:10px; font-weight:500; letter-spacing:.32em;
+  text-transform:uppercase; color:var(--teal);
+}
+.eyebrow::before { content:''; width:32px; height:1px; background:var(--teal); flex-shrink:0; }
+
+.display-xl {
+  font-family: var(--f-display);
+  font-weight:300; line-height:1.06; color:var(--ink);
+}
+.display-xl em { font-style:italic; color:var(--teal); }
+
+.display-lg {
+  font-family: var(--f-display);
+  font-weight:300; line-height:1.1; color:var(--ink);
+}
+.display-lg em { font-style:italic; color:var(--teal); }
+
+.body-copy {
+  font-size:15px; font-weight:300; line-height:1.9;
+  color:var(--ink2);
+}
+.body-copy p+p { margin-top:1em; }
+
+.rule { width:40px; height:1.5px; background:linear-gradient(90deg,var(--teal),var(--gold)); margin:20px 0; }
+
+/* ════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:13px 28px; border-radius:2px;
+  font-size:11px; font-weight:500; letter-spacing:.18em;
+  text-transform:uppercase; border:none;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s;
+}
+.btn svg { width:14px; height:14px; flex-shrink:0; }
+.btn-fill {
+  background:var(--teal); color:#fff;
+  box-shadow:0 4px 20px rgba(10,107,99,.25);
+}
+.btn-fill:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(10,107,99,.35); }
+.btn-outline {
+  background:transparent; color:var(--ink);
+  border:1.5px solid var(--rule);
+}
+.btn-outline:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+
+/* ════════════════════════════════════════
+   THEME TOGGLE
+════════════════════════════════════════ */
+.theme-toggle {
+  width:44px; height:24px;
+  background:var(--bg3); border:1.5px solid var(--rule);
+  border-radius:100px; position:relative;
+  cursor:pointer; transition:background .4s, border-color .4s;
+  flex-shrink:0; display:flex; align-items:center; padding:3px;
+}
+.theme-toggle-knob {
+  width:16px; height:16px; border-radius:50%;
+  background:var(--teal); box-shadow:0 1px 4px rgba(0,0,0,.2);
+  transform:translateX(0);
+  transition:transform .4s var(--spring), background .4s;
+}
+[data-theme="dark"] .theme-toggle-knob { transform:translateX(20px); }
+.theme-toggle-icon {
+  position:absolute; font-size:10px;
+  transition:opacity .3s;
+}
+.icon-sun { right:5px; opacity:1; }
+.icon-moon { left:5px; opacity:0; }
+[data-theme="dark"] .icon-sun { opacity:0; }
+[data-theme="dark"] .icon-moon { opacity:1; }
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  height:var(--nav-h);
+  display:flex; align-items:center;
+  padding:0 var(--section-px);
+  background:rgba(var(--_bg), .88);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--rule);
+  transition:height .35s var(--ease), background .5s;
+}
+/* CSS trick — use JS class instead */
+#nav.compact { height:60px; }
+
+.nav-inner {
+  width:100%; display:flex; align-items:center;
+  justify-content:space-between; gap:32px;
+}
+
+.nav-logo {
+  display:flex; align-items:center; gap:14px; flex-shrink:0;
+}
+.nav-logo-mark {
+  width:36px; height:36px; border-radius:50%;
+  border:1.5px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--gold-dim);
+  transition:border-color .3s;
+}
+.nav-logo-mark svg { width:18px; height:18px; color:var(--gold); }
+.nav-logo-text { display:flex; flex-direction:column; line-height:1.2; }
+.nav-logo-name {
+  font-family:var(--f-display); font-size:14.5px; font-weight:400;
+  color:var(--ink); letter-spacing:.04em;
+  transition:color .5s;
+}
+.nav-logo-sub {
+  font-size:9px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); opacity:.85;
+}
+
+.nav-links {
+  display:flex; align-items:center; gap:30px;
+}
+.nav-links a {
+  font-size:11.5px; font-weight:400; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink3);
+  position:relative; padding-bottom:3px;
+  transition:color .3s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:1px; background:var(--teal);
+  transition:width .35s var(--ease);
+}
+.nav-links a:hover { color:var(--ink); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-right {
+  display:flex; align-items:center; gap:16px; flex-shrink:0;
+}
+.nav-contact {
+  padding:9px 20px; border-radius:2px;
+  background:var(--teal); color:#fff;
+  font-size:10.5px; font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; transition:opacity .3s;
+}
+.nav-contact:hover { opacity:.85; }
+
+/* Hamburger */
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; padding:6px;
+}
+.hamburger span {
+  display:block; width:22px; height:1.5px;
+  background:var(--ink); border-radius:2px;
+  transition:transform .35s var(--ease), opacity .3s;
+}
+.hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile Drawer */
+#drawer {
+  position:fixed; inset:0; z-index:899;
+  background:var(--surface);
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:flex-start;
+  padding:0 var(--section-px);
+  gap:0;
+  opacity:0; pointer-events:none;
+  transition:opacity .45s var(--ease);
+}
+#drawer.open { opacity:1; pointer-events:all; }
+#drawer a {
+  font-family:var(--f-display); font-size:clamp(28px,8vw,52px);
+  font-weight:300; color:var(--ink);
+  padding:14px 0; border-bottom:1px solid var(--rule);
+  width:100%;
+  opacity:0; transform:translateX(-20px);
+  transition:opacity .4s var(--ease), transform .4s var(--ease), color .3s;
+}
+#drawer.open a { opacity:1; transform:translateX(0); }
+#drawer.open a:nth-child(1){transition-delay:.05s}
+#drawer.open a:nth-child(2){transition-delay:.1s}
+#drawer.open a:nth-child(3){transition-delay:.15s}
+#drawer.open a:nth-child(4){transition-delay:.2s}
+#drawer.open a:nth-child(5){transition-delay:.25s}
+#drawer a:hover { color:var(--teal); }
+.drawer-foot {
+  position:absolute; bottom:40px; left:var(--section-px);
+  font-size:11px; color:var(--ink3); letter-spacing:.15em; text-transform:uppercase;
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  min-height:100svh; position:relative;
+  display:grid; grid-template-columns:1fr 1fr;
+  padding-top:var(--nav-h); overflow:hidden;
+}
+.hero-left {
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(48px,7vw,96px) var(--section-px);
+  padding-right:clamp(32px,4vw,64px);
+  position:relative; z-index:2;
+}
+.hero-eyebrow { margin-bottom:28px; animation:riseIn .9s var(--ease) .1s both; }
+.hero-h1 {
+  font-family:var(--f-display);
+  font-size:clamp(40px,5.5vw,78px);
+  font-weight:300; line-height:1.06;
+  color:var(--ink); margin-bottom:32px;
+  animation:riseIn .9s var(--ease) .22s both;
+}
+.hero-h1 em { font-style:italic; color:var(--teal); }
+.hero-p {
+  font-size:15px; font-weight:300; line-height:1.85;
+  color:var(--ink2); max-width:440px;
+  margin-bottom:48px;
+  animation:riseIn .9s var(--ease) .34s both;
+}
+.hero-actions {
+  display:flex; gap:12px; flex-wrap:wrap;
+  animation:riseIn .9s var(--ease) .44s both;
+}
+.hero-meta {
+  margin-top:64px; padding-top:32px;
+  border-top:1px solid var(--rule);
+  display:flex; gap:40px; flex-wrap:wrap;
+  animation:riseIn .9s var(--ease) .55s both;
+}
+.hero-meta-item {}
+.hero-meta-num {
+  font-family:var(--f-display);
+  font-size:30px; font-weight:300; color:var(--ink);
+  line-height:1;
+}
+.hero-meta-num sup { font-size:16px; }
+.hero-meta-label {
+  font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink3); margin-top:4px;
+}
+
+@keyframes riseIn {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:none; }
+}
+
+.hero-right {
+  position:relative; overflow:hidden;
+  animation:revealRight 1.1s var(--ease) .05s both;
+}
+@keyframes revealRight {
+  from { clip-path:inset(0 100% 0 0); }
+  to   { clip-path:inset(0 0% 0 0); }
+}
+.hero-right img {
+  width:100%; height:100%; object-fit:cover;
+  filter:saturate(.88);
+  transition:filter .5s;
+}
+[data-theme="dark"] .hero-right img { filter:saturate(.72) brightness(.88); }
+
+.hero-right-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to right, var(--bg) 0%, transparent 35%);
+}
+.hero-scroll {
+  position:absolute; bottom:40px; right:32px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:9px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--ink3); z-index:2;
+  animation:riseIn 1s var(--ease) .7s both;
+}
+.hero-scroll-track {
+  width:1px; height:48px;
+  background:var(--rule); position:relative; overflow:hidden;
+}
+.hero-scroll-fill {
+  position:absolute; top:-100%; width:100%; height:100%;
+  background:var(--teal);
+  animation:scrollFill 2s ease-in-out infinite;
+}
+@keyframes scrollFill {
+  0%   { top:-100%; }
+  50%  { top:0; }
+  100% { top:100%; }
+}
+
+/* ════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════ */
+.section {
+  padding:var(--section-py) var(--section-px);
+}
+
+/* ════════════════════════════════════════
+   MARQUEE BAND
+════════════════════════════════════════ */
+.marquee-band {
+  background:var(--teal);
+  padding:16px 0; overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.marquee-track {
+  display:flex; gap:0;
+  animation:marqueeScroll 28s linear infinite;
+  width:max-content;
+}
+.marquee-item {
+  display:flex; align-items:center; gap:0;
+  font-size:11px; font-weight:500; letter-spacing:.22em;
+  text-transform:uppercase; color:rgba(255,255,255,.9);
+  padding:0 32px; white-space:nowrap;
+}
+.marquee-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(255,255,255,.4); margin-left:32px;
+}
+@keyframes marqueeScroll {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-50%); }
+}
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+.about { background:var(--bg); }
+.about-grid {
+  display:grid; grid-template-columns:1fr 1.1fr;
+  gap:clamp(48px,8vw,120px); align-items:center;
+}
+.about-img-wrap { position:relative; }
+.about-img {
+  width:100%; aspect-ratio:3/4; object-fit:cover;
+  border-radius:2px;
+  filter:saturate(.9);
+  transition:filter .5s;
+}
+[data-theme="dark"] .about-img { filter:saturate(.75) brightness(.85); }
+
+.about-img-caption {
+  position:absolute; bottom:-1px; left:0; right:0;
+  padding:28px 28px 32px;
+  background:linear-gradient(to top, rgba(10,107,99,.92) 0%, transparent 100%);
+  border-radius:0 0 2px 2px;
+}
+.about-img-caption-text {
+  font-family:var(--f-display); font-size:17px; font-weight:300;
+  color:#fff; font-style:italic; line-height:1.4;
+}
+.about-img-badge {
+  position:absolute; top:28px; right:-24px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  padding:18px 22px; border-radius:2px;
+  box-shadow:0 12px 40px rgba(0,0,0,.1);
+  transition:background .5s, border-color .5s;
+}
+.about-img-badge-num {
+  font-family:var(--f-display); font-size:28px; font-weight:300;
+  color:var(--teal); line-height:1;
+}
+.about-img-badge-label {
+  font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink3); margin-top:4px;
+}
+
+.about-content { padding-left:0; }
+.about-h2 { font-size:clamp(34px,4vw,54px); margin:14px 0 24px; }
+.about-stats {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1px; background:var(--rule);
+  border:1px solid var(--rule);
+  margin:36px 0; border-radius:2px; overflow:hidden;
+}
+.about-stat {
+  background:var(--surface); padding:24px 22px;
+  transition:background .5s;
+}
+.about-stat-num {
+  font-family:var(--f-display); font-size:32px; font-weight:300;
+  color:var(--ink); line-height:1;
+}
+.about-stat-num sup { font-size:16px; color:var(--teal); }
+.about-stat-label { font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink3); margin-top:5px; }
+
+/* ════════════════════════════════════════
+   CAPABILITIES (replaces Features)
+════════════════════════════════════════ */
+.capabilities { background:var(--bg2); }
+.cap-head {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(32px,6vw,80px); align-items:end;
+  margin-bottom:64px;
+}
+.cap-head-left .display-xl { font-size:clamp(36px,4.5vw,58px); }
+.cap-head-right p { font-size:14.5px; font-weight:300; color:var(--ink2); line-height:1.85; }
+
+.cap-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--rule);
+  border:1px solid var(--rule);
+}
+.cap-card {
+  background:var(--surface); padding:40px 36px;
+  transition:background .3s;
+  position:relative; overflow:hidden;
+}
+.cap-card::before {
+  content:''; position:absolute; top:0; left:0;
+  width:2px; height:0;
+  background:var(--teal);
+  transition:height .4s var(--ease);
+}
+.cap-card:hover::before { height:100%; }
+.cap-card:hover { background:var(--on-surface); }
+
+.cap-num {
+  font-family:var(--f-display); font-size:11px; font-weight:300;
+  color:var(--ink3); letter-spacing:.2em; margin-bottom:28px;
+}
+.cap-icon {
+  width:48px; height:48px; margin-bottom:22px;
+  color:var(--teal);
+}
+.cap-icon svg { width:100%; height:100%; }
+.cap-card h3 {
+  font-family:var(--f-display); font-size:19px; font-weight:400;
+  color:var(--ink); margin-bottom:12px; line-height:1.25;
+}
+.cap-card p { font-size:13.5px; font-weight:300; line-height:1.8; color:var(--ink2); }
+
+/* ════════════════════════════════════════
+   OPERATIONS — editorial layout
+════════════════════════════════════════ */
+.operations { background:var(--bg); }
+.ops-head { margin-bottom:60px; }
+.ops-head .display-xl { font-size:clamp(36px,4.5vw,58px); }
+
+.ops-list { display:flex; flex-direction:column; gap:1px; }
+.ops-row {
+  display:grid; grid-template-columns:80px 1fr 1.4fr;
+  gap:0; align-items:stretch;
+  background:var(--rule);
+  cursor:pointer;
+}
+.ops-row-num {
+  background:var(--surface); display:flex; align-items:center; justify-content:center;
+  font-family:var(--f-display); font-size:13px; font-weight:300;
+  color:var(--ink3); letter-spacing:.1em;
+  padding:32px 0; transition:background .35s, color .35s;
+  border-right:1px solid var(--rule);
+}
+.ops-row:hover .ops-row-num { background:var(--teal); color:#fff; }
+.ops-row-content {
+  background:var(--surface); padding:32px 36px;
+  border-right:1px solid var(--rule);
+  transition:background .35s;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.ops-row:hover .ops-row-content { background:var(--on-surface); }
+.ops-row-content h3 {
+  font-family:var(--f-display); font-size:clamp(20px,2.2vw,26px);
+  font-weight:400; color:var(--ink); margin-bottom:8px;
+}
+.ops-row-content p { font-size:13.5px; font-weight:300; color:var(--ink2); line-height:1.7; }
+.ops-row-img {
+  background:var(--bg3); overflow:hidden; position:relative;
+  min-height:200px;
+}
+.ops-row-img img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .7s var(--ease), filter .5s;
+  filter:saturate(.75) brightness(.9);
+}
+[data-theme="dark"] .ops-row-img img { filter:saturate(.6) brightness(.75); }
+.ops-row:hover .ops-row-img img { transform:scale(1.04); filter:saturate(.9) brightness(.95); }
+.ops-row-arrow {
+  position:absolute; bottom:20px; right:20px;
+  width:36px; height:36px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.5);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; opacity:0; transform:translateY(8px);
+  transition:opacity .3s, transform .3s;
+}
+.ops-row-arrow svg { width:14px; height:14px; }
+.ops-row:hover .ops-row-arrow { opacity:1; transform:translateY(0); }
+
+/* ════════════════════════════════════════
+   HISTORY — two-column editorial
+════════════════════════════════════════ */
+.history { background:var(--bg2); }
+.history-grid {
+  display:grid; grid-template-columns:1fr 1.2fr;
+  gap:clamp(48px,8vw,120px); align-items:start;
+}
+.history-left { position:sticky; top:calc(var(--nav-h) + 40px); }
+.history-left .display-xl { font-size:clamp(34px,4vw,52px); margin:14px 0 20px; }
+.history-left .body-copy { color:var(--ink2); }
+.history-left .body-copy p { font-size:14px; }
+
+.history-img {
+  margin-top:36px; width:100%; aspect-ratio:4/3; object-fit:cover;
+  border-radius:2px; filter:saturate(.85);
+  transition:filter .5s;
+}
+[data-theme="dark"] .history-img { filter:saturate(.65) brightness(.8); }
+
+.timeline { padding-top:4px; }
+.tl-entry {
+  display:grid; grid-template-columns:24px 1fr;
+  gap:0 24px; padding-bottom:0;
+}
+.tl-entry + .tl-entry { margin-top:0; }
+.tl-left-col { display:flex; flex-direction:column; align-items:center; padding-top:5px; }
+.tl-dot {
+  width:10px; height:10px; border-radius:50%; flex-shrink:0;
+  background:var(--teal);
+  border:2px solid var(--bg2);
+  box-shadow:0 0 0 3px var(--teal-dim);
+  transition:background .3s, border-color .3s;
+}
+.tl-line {
+  flex:1; width:1px; min-height:40px;
+  background:var(--rule); margin:6px 0;
+}
+.tl-entry:last-child .tl-line { display:none; }
+.tl-body { padding-bottom:48px; }
+.tl-tag {
+  font-size:9.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:8px; font-weight:500;
+}
+.tl-body h3 {
+  font-family:var(--f-display); font-size:20px; font-weight:400;
+  color:var(--ink); margin-bottom:10px;
+}
+.tl-body p { font-size:13.5px; font-weight:300; color:var(--ink2); line-height:1.78; }
+
+/* ════════════════════════════════════════
+   CERTIFICATIONS — full-bleed split
+════════════════════════════════════════ */
+.cert { background:var(--bg); padding:0; }
+.cert-split {
+  display:grid; grid-template-columns:1fr 1fr;
+  min-height:680px;
+}
+.cert-img-col { position:relative; overflow:hidden; }
+.cert-img-col img { width:100%; height:100%; object-fit:cover; filter:saturate(.85); transition:filter .5s; }
+[data-theme="dark"] .cert-img-col img { filter:saturate(.6) brightness(.75); }
+.cert-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(10,107,99,.5),rgba(10,107,99,.1));
+}
+.cert-img-label {
+  position:absolute; bottom:32px; left:32px;
+  font-family:var(--f-display); font-size:16px; font-weight:300;
+  font-style:italic; color:#fff;
+  line-height:1.4; max-width:260px;
+}
+.cert-content {
+  background:var(--surface); padding:clamp(48px,7vw,88px) clamp(36px,5vw,72px);
+  display:flex; flex-direction:column; justify-content:center;
+  transition:background .5s;
+}
+.cert-content .display-lg { font-size:clamp(30px,3.5vw,46px); margin:14px 0 20px; }
+.cert-list { list-style:none; margin-top:28px; }
+.cert-list li {
+  display:flex; align-items:center; gap:14px;
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:14px; font-weight:300; color:var(--ink2);
+  transition:color .3s;
+}
+.cert-list li:hover { color:var(--ink); }
+.cert-check {
+  width:20px; height:20px; border-radius:50%; flex-shrink:0;
+  background:var(--teal-dim); border:1px solid rgba(10,107,99,.25);
+  display:flex; align-items:center; justify-content:center;
+}
+.cert-check svg { width:10px; height:10px; color:var(--teal); }
+
+/* ════════════════════════════════════════
+   PARTNERS
+════════════════════════════════════════ */
+.partners { background:var(--bg2); }
+.partners-head { margin-bottom:60px; }
+.partners-head .display-xl { font-size:clamp(34px,4vw,52px); margin:14px 0; }
+.partners-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--rule);
+  border:1px solid var(--rule);
+}
+.partner-card {
+  background:var(--surface); padding:40px 36px;
+  transition:background .3s;
+}
+.partner-card:hover { background:var(--on-surface); }
+.partner-icon { width:44px; height:44px; color:var(--gold); margin-bottom:20px; }
+.partner-icon svg { width:44px; height:44px; }
+.partner-name {
+  font-family:var(--f-display); font-size:19px; font-weight:400;
+  color:var(--ink); margin-bottom:6px;
+}
+.partner-role { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3); }
+.partner-desc { font-size:13px; font-weight:300; color:var(--ink2); line-height:1.75; margin-top:14px; }
+
+/* ════════════════════════════════════════
+   CONTACT — light always but adapts
+════════════════════════════════════════ */
+.contact { background:var(--bg); }
+.contact-wrap {
+  display:grid; grid-template-columns:1fr 1.1fr;
+  gap:clamp(48px,8vw,100px); align-items:start;
+}
+.contact-info .display-lg { font-size:clamp(30px,3.5vw,48px); margin:14px 0 20px; }
+.contact-details { margin-top:40px; display:flex; flex-direction:column; gap:24px; }
+.ci {
+  display:flex; align-items:flex-start; gap:16px;
+}
+.ci-mark {
+  width:40px; height:40px; flex-shrink:0; border-radius:2px;
+  background:var(--teal-dim); border:1px solid rgba(10,107,99,.18);
+  display:flex; align-items:center; justify-content:center;
+}
+.ci-mark svg { width:17px; height:17px; color:var(--teal); }
+.ci-label {
+  font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:3px;
+}
+.ci-val { font-size:14px; font-weight:300; color:var(--ink2); line-height:1.6; }
+
+.contact-form {
+  background:var(--surface); border:1px solid var(--rule);
+  border-radius:4px; padding:clamp(32px,4.5vw,52px);
+  box-shadow:0 8px 48px rgba(0,0,0,.06);
+  transition:background .5s, border-color .5s, box-shadow .5s;
+}
+[data-theme="dark"] .contact-form {
+  box-shadow:0 8px 48px rgba(0,0,0,.25);
+}
+.form-title {
+  font-family:var(--f-display); font-size:20px; font-weight:400;
+  color:var(--ink); margin-bottom:28px;
+}
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fg { margin-bottom:18px; }
+.fg label {
+  display:block; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:8px; font-weight:500;
+}
+.fg input, .fg textarea, .fg select {
+  width:100%; padding:12px 14px;
+  background:var(--bg); border:1.5px solid var(--rule);
+  border-radius:3px; color:var(--ink);
+  font-family:var(--f-body); font-size:13.5px; font-weight:300;
+  outline:none; transition:border-color .3s, background .5s;
+  -webkit-appearance:none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color:var(--ink3); }
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color:var(--teal);
+  background:var(--surface);
+}
+.fg textarea { height:116px; resize:vertical; }
+.fg select { cursor:pointer; }
+.fg select option { background:var(--surface); color:var(--ink); }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  background:var(--bg2);
+  border-top:1px solid var(--rule);
+  padding:clamp(52px,8vw,88px) var(--section-px) clamp(28px,4vw,40px);
+  transition:background .5s;
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:clamp(32px,5vw,60px); padding-bottom:52px;
+  border-bottom:1px solid var(--rule);
+  margin-bottom:36px;
+}
+.footer-brand-desc {
+  font-size:13.5px; font-weight:300; color:var(--ink2);
+  line-height:1.82; margin-top:20px; max-width:280px;
+}
+.footer-col h5 {
+  font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--ink3); margin-bottom:22px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.footer-col ul li a {
+  font-size:14px; font-weight:300; color:var(--ink2);
+  transition:color .3s;
+}
+.footer-col ul li a:hover { color:var(--teal); }
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+}
+.footer-copy { font-size:12px; font-weight:300; color:var(--ink3); }
+.footer-socials { display:flex; gap:8px; }
+.soc {
+  width:32px; height:32px; border-radius:50%;
+  border:1px solid var(--rule);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink3); transition:border-color .3s, color .3s;
+}
+.soc svg { width:13px; height:13px; }
+.soc:hover { border-color:var(--teal); color:var(--teal); }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width:1080px) {
+  .hero { grid-template-columns:1fr; }
+  .hero-right { height:52vw; min-height:320px; }
+  .hero-right-overlay { background:linear-gradient(to top, var(--bg) 0%, transparent 40%); }
+  .hero-left { justify-content:flex-start; padding-top:clamp(40px,6vw,72px); }
+  .about-grid, .history-grid, .contact-wrap { grid-template-columns:1fr; gap:48px; }
+  .about-img-badge { right:12px; top:16px; }
+  .history-left { position:static; }
+  .cert-split { grid-template-columns:1fr; }
+  .cert-img-col { min-height:360px; }
+  .cap-head { grid-template-columns:1fr; gap:24px; }
+  .partners-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px) {
+  :root { --section-py:clamp(56px,8vw,100px); --section-px:clamp(20px,5vw,40px); }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .cap-grid { grid-template-columns:1fr; }
+  .ops-row { grid-template-columns:60px 1fr; }
+  .ops-row-img { display:none; }
+  .frow { grid-template-columns:1fr; }
+  .hero-meta { gap:24px; }
+  .about-stats { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr; }
+}
+@media (max-width:480px) {
+  .hero-right { height:70vw; }
+  .about-stats { grid-template-columns:1fr; }
+  .about-img-badge { display:none; }
+  .partners-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE DRAWER -->
+<div id="drawer">
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#operations" onclick="closeDrawer()">Operations</a>
+  <a href="#history" onclick="closeDrawer()">History</a>
+  <a href="#partners" onclick="closeDrawer()">Partners</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+  <div class="drawer-foot">MKA SPF Hatchery — Cox's Bazaar, BD</div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+          <circle cx="12" cy="12" r="2.5"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">MKA SPF Hatchery</span>
+        <span class="nav-logo-sub">Cox's Bazaar, Bangladesh</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#operations">Operations</a>
+      <a href="#history">History</a>
+      <a href="#partners">Partners</a>
+    </div>
+
+    <div class="nav-right">
+      <!-- THEME TOGGLE -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" onclick="toggleTheme()">
+        <div class="theme-toggle-knob"></div>
+        <span class="theme-toggle-icon icon-sun">☀</span>
+        <span class="theme-toggle-icon icon-moon">☾</span>
+      </button>
+      <a href="#contact" class="nav-contact">Contact</a>
+      <button class="hamburger" id="ham" aria-label="Menu" onclick="toggleDrawer()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="eyebrow">Bangladesh's Premier SPF Hatchery</span></div>
+    <h1 class="hero-h1">Pioneering <em>Sustainable</em><br>Shrimp Aquaculture</h1>
+    <p class="hero-p">The only hatchery in Bangladesh operating with domesticated SPF brood stock — antibiotic-free, certified pathogen-free, and partnered with the world's leading aquaculture institutions.</p>
+    <div class="hero-actions">
+      <a href="#about" class="btn btn-fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        Discover MKA
+      </a>
+      <a href="#contact" class="btn btn-outline">Order Post Larvae</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">500<sup>M</sup></div>
+        <div class="hero-meta-label">PL per Year</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">12</div>
+        <div class="hero-meta-label">Pathogens Cleared</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">1<sup>st</sup></div>
+        <div class="hero-meta-label">SPF in Bangladesh</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=90" alt="MKA Shrimp Hatchery">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-track"><div class="hero-scroll-fill"></div></div>
+      Scroll
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item">SPF Certified Brood Stock<span class="marquee-dot"></span></span>
+    <span class="marquee-item">12 Pathogens Eliminated<span class="marquee-dot"></span></span>
+    <span class="marquee-item">100% Antibiotic-Free<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Natural Mating — A Bangladesh First<span class="marquee-dot"></span></span>
+    <span class="marquee-item">500M Post Larvae Per Year<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Moana Technologies Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Government of Bangladesh Endorsed<span class="marquee-dot"></span></span>
+    <span class="marquee-item">SPF Certified Brood Stock<span class="marquee-dot"></span></span>
+    <span class="marquee-item">12 Pathogens Eliminated<span class="marquee-dot"></span></span>
+    <span class="marquee-item">100% Antibiotic-Free<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Natural Mating — A Bangladesh First<span class="marquee-dot"></span></span>
+    <span class="marquee-item">500M Post Larvae Per Year<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Moana Technologies Certified<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Government of Bangladesh Endorsed<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=900&q=88" alt="MKA Hatchery">
+      <div class="about-img-caption">
+        <div class="about-img-caption-text">"The first hatchery in Bangladesh to achieve natural mating at commercial scale."</div>
+      </div>
+      <div class="about-img-badge">
+        <div class="about-img-badge-num">SPF</div>
+        <div class="about-img-badge-label">Moana Technologies<br>Hawaii, USA</div>
+      </div>
+    </div>
+    <div class="about-content reveal d2">
+      <span class="eyebrow">Who We Are</span>
+      <h2 class="display-xl about-h2">Transforming Bangladesh's <em>Shrimp Industry</em></h2>
+      <div class="rule"></div>
+      <div class="body-copy">
+        <p>MKA SPF Hatchery is the only shrimp hatchery in Bangladesh operating with its own domesticated SPF brood stock — free of 12 diseases that devastate the shrimp farming industry globally.</p>
+        <p>Owner Main Uddin Ahmad's visionary decision to partner with Moana Technologies LLC of Hawaii resulted in the establishment of a fully certified SPF Penaeus Monodon breeding programme. Today, MKA raises all breeders and post larvae on an organic, antibiotic-free diet — a first in Bangladesh.</p>
+        <p>With the full endorsement of Bangladesh's Department of Fisheries, MKA is leading the nation's transition to sustainable, disease-free shrimp aquaculture.</p>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">500<sup>M</sup></div>
+          <div class="about-stat-label">Post Larvae / Year</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">12</div>
+          <div class="about-stat-label">Pathogens Eliminated</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">1<sup>B</sup></div>
+          <div class="about-stat-label">Target Capacity</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">0</div>
+          <div class="about-stat-label">Antibiotics Used</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CAPABILITIES ══ -->
+<section class="section capabilities">
+  <div class="cap-head">
+    <div class="reveal">
+      <span class="eyebrow">Why Choose MKA</span>
+      <h2 class="display-xl" style="font-size:clamp(36px,4.5vw,58px);margin-top:14px;">Built on <em>Science</em><br>&amp; Integrity</h2>
+    </div>
+    <div class="reveal d1">
+      <p class="body-copy" style="font-size:14.5px;">Every stage of MKA's production process is governed by international biosecurity standards and a commitment to organic, antibiotic-free aquaculture — verified by global institutions.</p>
+    </div>
+  </div>
+  <div class="cap-grid reveal">
+    <div class="cap-card">
+      <div class="cap-num">01</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 2s2.5 2.2 2.5 5.5S2 13 2 13s2.5 2.2 2.5 5.5S2 24 2 24"/>
+          <path d="M22 2s-2.5 2.2-2.5 5.5S22 13 22 13s-2.5 2.2-2.5 5.5S22 24 22 24"/>
+          <line x1="2" y1="7.5" x2="22" y2="7.5"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="16.5" x2="22" y2="16.5"/>
+        </svg>
+      </div>
+      <h3>SPF Domesticated Brood Stock</h3>
+      <p>Certified SPF Penaeus Monodon breeders free of 12 known pathogens, validated by Moana Technologies LLC of Hawaii — the global benchmark in shrimp genetics.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">02</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+      <h3>100% Antibiotic-Free Rearing</h3>
+      <p>Fully organic and natural feeding protocols for breeders and post larvae — setting a new benchmark for responsible aquaculture across South and Southeast Asia.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">03</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18h8"/><path d="M3 22h18"/>
+          <path d="M14 22a7 7 0 1 0 0-14h-1"/>
+          <path d="M9 14H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+          <path d="M14 13.5V8l2-1.5"/>
+        </svg>
+      </div>
+      <h3>International PCR Lab Testing</h3>
+      <p>Systematic disease surveillance carried out at internationally accredited facilities ensures biosecurity integrity is maintained at every stage of the production cycle.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">04</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          <path d="M2 12c.6.5 1.2 1 2.5 1C7 13 7 11 9.5 11c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          <path d="M2 18c.6.5 1.2 1 2.5 1C7 19 7 17 9.5 17c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+        </svg>
+      </div>
+      <h3>Natural Mating — A National First</h3>
+      <p>MKA is the first hatchery in Bangladesh to commercially implement natural mating as a viable production process — a landmark breakthrough for the national industry.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">05</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <h3>500M PL Production Capacity</h3>
+      <p>Current annual output of 500 million post larvae, with an expansion plan to reach 1 billion PL — positioning MKA as the single largest SPF supplier in Bangladesh.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-num">06</div>
+      <div class="cap-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+      </div>
+      <h3>Government of Bangladesh Endorsed</h3>
+      <p>Officially recognised by Bangladesh's Department of Fisheries as a lead partner in transforming the national aquaculture sector through certified SPF production.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OPERATIONS ══ -->
+<section class="section operations" id="operations">
+  <div class="ops-head reveal">
+    <span class="eyebrow">Our Operations</span>
+    <h2 class="display-xl" style="font-size:clamp(36px,4.5vw,58px);margin-top:14px;">From Brood Stock<br>to <em>Post Larvae</em></h2>
+  </div>
+  <div class="ops-list reveal d1">
+    <div class="ops-row">
+      <div class="ops-row-num">01</div>
+      <div class="ops-row-content">
+        <h3>Evolution</h3>
+        <p>From wild-caught gravid females to fully domesticated SPF Monodon brood stock — the scientific journey that redefined what a Bangladeshi hatchery could achieve.</p>
+      </div>
+      <div class="ops-row-img">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700&q=80" alt="Evolution">
+        <div class="ops-row-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+    <div class="ops-row">
+      <div class="ops-row-num">02</div>
+      <div class="ops-row-content">
+        <h3>Maturation</h3>
+        <p>State-of-the-art maturation systems engineered to replicate natural ocean conditions — maximising spawning success without hormone intervention or chemical stimulation.</p>
+      </div>
+      <div class="ops-row-img">
+        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=700&q=80" alt="Maturation">
+        <div class="ops-row-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+    <div class="ops-row">
+      <div class="ops-row-num">03</div>
+      <div class="ops-row-content">
+        <h3>Algae Lab</h3>
+        <p>In-house live microalgae cultivation provides natural, highly nutritious first feed for nauplii and larvae — completely free of artificial supplements, preservatives, or additives.</p>
+      </div>
+      <div class="ops-row-img">
+        <img src="https://images.unsplash.com/photo-1576085898274-a32a7c3a8898?w=700&q=80" alt="Algae Lab">
+        <div class="ops-row-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+    <div class="ops-row">
+      <div class="ops-row-num">04</div>
+      <div class="ops-row-content">
+        <h3>Water Management</h3>
+        <p>Multi-stage biosecurity filtration and treatment systems maintain precise, stable water quality parameters at every stage — the foundation of disease-free production.</p>
+      </div>
+      <div class="ops-row-img">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=80" alt="Water Management">
+        <div class="ops-row-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HISTORY ══ -->
+<section class="section history" id="history">
+  <div class="history-grid">
+    <div class="history-left reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="display-xl" style="font-size:clamp(34px,4vw,52px);margin-top:14px;">A Journey of <em>Vision</em></h2>
+      <div class="rule"></div>
+      <div class="body-copy"><p>Located in the Shonapara district of Cox's Bazaar, MKA began like every other hatchery in the region — and chose to become extraordinary through science, perseverance, and global partnership.</p></div>
+      <img class="history-img" src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=700&q=80" alt="Cox's Bazaar coastline">
+    </div>
+    <div class="timeline reveal d2">
+      <div class="tl-entry">
+        <div class="tl-left-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-tag">Founding Years</div>
+          <h3>The Conventional Start</h3>
+          <p>MKA Hatchery began operations in Shonapara, Cox's Bazaar, relying on wild-caught gravid females — the accepted industry practice across all regional hatcheries at the time.</p>
+        </div>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-left-col"><div class="tl-dot" style="background:var(--gold)"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-tag">Visionary Pivot</div>
+          <h3>The CSIRO Domestication Project</h3>
+          <p>Owner Main Uddin Ahmad recognised the ecological and commercial unsustainability of wild capture and initiated a domestication programme with CSIRO Australia — attempting to breed broodstock directly from Bay of Bengal specimens.</p>
+        </div>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-left-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-tag">Strategic Alliance</div>
+          <h3>Moana Technologies Partnership</h3>
+          <p>MKA partnered with Moana Technologies LLC of Hawaii — the world leader in SPF shrimp genetics — and established a fully certified stock of SPF Penaeus Monodon. Two years were spent meticulously fine-tuning the hatchery environment for organic, disease-free breeding.</p>
+        </div>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-left-col"><div class="tl-dot" style="background:var(--teal-lt)"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-tag">Historic Milestone</div>
+          <h3>First Natural Mating in Bangladesh</h3>
+          <p>MKA became the first hatchery in Bangladesh to successfully implement natural mating as a commercially viable production process — a landmark achievement that changed the trajectory of national aquaculture.</p>
+        </div>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-left-col"><div class="tl-dot" style="background:var(--gold-lt)"></div></div>
+        <div class="tl-body">
+          <div class="tl-tag">Today &amp; Beyond</div>
+          <h3>Scaling to 1 Billion Post Larvae</h3>
+          <p>With government backing, international certification, and 500 million PL current capacity, MKA is executing a determined expansion to 1 billion PL — transforming Bangladesh's shrimp industry from within.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CERTIFICATIONS ══ -->
+<section class="cert">
+  <div class="cert-split">
+    <div class="cert-img-col reveal">
+      <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=900&q=88" alt="Lab testing">
+      <div class="cert-img-overlay"></div>
+      <div class="cert-img-label">"Every batch systematically tested before leaving our facility."</div>
+    </div>
+    <div class="cert-content reveal d2">
+      <span class="eyebrow">Quality Assurance</span>
+      <h2 class="display-lg">Pathogen-Free.<br><em>Certified.</em></h2>
+      <div class="rule"></div>
+      <p class="body-copy" style="font-size:14px;">Our SPF stock is verified free from all 12 major pathogens known to devastate shrimp farms. Every production batch undergoes systematic PCR testing before release.</p>
+      <ul class="cert-list">
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>White Spot Syndrome Virus (WSSV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Yellow Head Virus (YHV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Taura Syndrome Virus (TSV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Infectious Hypodermal &amp; Haematopoietic Necrosis (IHHNV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Monodon Baculovirus (MBV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Infectious Myonecrosis Virus (IMNV)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Necrotising Hepatopancreatitis (NHP-B)</li>
+        <li><div class="cert-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>+ 5 Additional Certified Pathogens</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARTNERS ══ -->
+<section class="section partners" id="partners">
+  <div class="partners-head reveal">
+    <span class="eyebrow">Global Network</span>
+    <h2 class="display-xl" style="font-size:clamp(34px,4vw,52px);margin:14px 0 16px;">Supported by <em>World Leaders</em></h2>
+    <p class="body-copy" style="max-width:560px;font-size:14.5px;">MKA is supported by the leading fish and aquaculture organisations in the world, providing genetic resources, technical expertise, and scientific validation.</p>
+  </div>
+  <div class="partners-grid reveal d1">
+    <div class="partner-card">
+      <div class="partner-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="partner-name">Moana Technologies LLC</div>
+      <div class="partner-role">Hawaii, USA — Genetics Partner</div>
+      <p class="partner-desc">Global leader in SPF shrimp genetics. Provides certified brood stock and regular laboratory testing to validate MKA's disease-free status.</p>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.44-4.04z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.44-4.04z"/></svg>
+      </div>
+      <div class="partner-name">CSIRO Australia</div>
+      <div class="partner-role">Research &amp; Development Partner</div>
+      <p class="partner-desc">Australia's national science agency. Collaborated with MKA on pioneering domestication research drawing from Bay of Bengal shrimp populations.</p>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="partner-name">Dept. of Fisheries</div>
+      <div class="partner-role">Bangladesh Government — Official Endorsement</div>
+      <p class="partner-desc">MKA is officially recognised and endorsed by the Bangladesh Government as a lead institution in the national SPF shrimp production initiative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section contact" id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 class="display-lg contact-info" style="font-size:clamp(30px,3.5vw,48px);margin:14px 0 0;"><span class="display-lg">Order Post Larvae or <em>Partner With Us</em></span></h2>
+      <div class="rule"></div>
+      <p class="body-copy" style="font-size:14.5px;">Contact MKA SPF Hatchery to discuss post larvae orders, farm visits, technical partnerships, or research and media enquiries.</p>
+      <div class="contact-details">
+        <div class="ci">
+          <div class="ci-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="ci-label">Location</div><div class="ci-val">Shonapara, Cox's Bazaar, Bangladesh</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div><div class="ci-label">Species</div><div class="ci-val">Penaeus Monodon — SPF Post Larvae, All Stages</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+          <div><div class="ci-label">Social</div><div class="ci-val">Facebook: MKA SPF Hatchery</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal d2">
+      <div class="form-title">Send an Enquiry</div>
+      <form onsubmit="return false;">
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="First name"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Organisation</label><input type="text" placeholder="Farm or company name"></div>
+        <div class="fg">
+          <label>Enquiry Type</label>
+          <select>
+            <option>Post Larvae Order</option>
+            <option>Technical Partnership</option>
+            <option>Farm Visit / Tour</option>
+            <option>Media &amp; Research</option>
+            <option>Government / NGO</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Describe your requirements, volume needed, or questions..."></textarea></div>
+        <button type="submit" class="btn btn-fill" style="width:100%;justify-content:center;padding:15px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Enquiry
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="nav-logo">
+        <div class="nav-logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">MKA SPF Hatchery</span>
+          <span class="nav-logo-sub">Cox's Bazaar, Bangladesh</span>
+        </div>
+      </div>
+      <p class="footer-brand-desc">Bangladesh's first and only hatchery with domesticated SPF brood stock — setting the standard for disease-free, antibiotic-free shrimp aquaculture.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Operations</h5>
+      <ul>
+        <li><a href="#">Evolution</a></li>
+        <li><a href="#">Maturation</a></li>
+        <li><a href="#">Algae Lab</a></li>
+        <li><a href="#">Water Management</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About MKA</a></li>
+        <li><a href="#">Technical Team</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Moana Technologies</a></li>
+        <li><a href="#">Dept. of Fisheries BD</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 MKA SPF Hatchery, Shonapara, Cox's Bazaar. All rights reserved.</p>
+    <div class="footer-socials">
+      <a class="soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a class="soc" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      <a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── NAV COMPACT ── */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('compact', window.scrollY > 60), { passive: true });
+
+/* ── THEME TOGGLE ── */
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('mka-theme', isDark ? 'light' : 'dark');
+}
+// Restore saved preference
+(function() {
+  const saved = localStorage.getItem('mka-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+/* ── HAMBURGER / DRAWER ── */
+let drawerOpen = false;
+function toggleDrawer() {
+  drawerOpen = !drawerOpen;
+  document.getElementById('drawer').classList.toggle('open', drawerOpen);
+  document.getElementById('ham').classList.toggle('open', drawerOpen);
+  document.body.style.overflow = drawerOpen ? 'hidden' : '';
+}
+function closeDrawer() {
+  drawerOpen = false;
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
+</script>
+</body>
+</html>
